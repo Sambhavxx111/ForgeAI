@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "capability": "leave policies",
+      "status": "SUPPORTED",
+      "evidence": [
+        "leave_policy.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    },
+    {
+      "capability": "attendance policies",
+      "status": "SUPPORTED",
+      "evidence": [
+        "employee_handbook.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    },
+    {
+      "capability": "work-from-home policies",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "employee_handbook.md",
+        "work_from_home.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    }
+  ],
+  "overall_notes": [
+    "Fallback mode: Ollama semantic groundability was unavailable (LLMError); deterministic lexical analysis used."
+  ]
+}

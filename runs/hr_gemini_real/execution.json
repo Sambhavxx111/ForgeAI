@@ -1,0 +1,21 @@
+{
+  "mode": "GENAI",
+  "provider": "gemini",
+  "configured_provider": "gemini",
+  "fallback_reason": null,
+  "retrieval_method": "local-tfidf",
+  "embedding_model": "local-tfidf",
+  "generation_model": "gemini-3.5-flash",
+  "judge_method": "deterministic evidence/fact/refusal/citation/tool checks",
+  "llm_as_judge": false,
+  "llm_generation_calls": 2,
+  "llm_judge_calls": 0,
+  "deterministic_checks": [
+    "grounding",
+    "expected fact coverage",
+    "refusal correctness",
+    "incorrect refusal",
+    "citation/source correctness",
+    "tool correctness"
+  ]
+}

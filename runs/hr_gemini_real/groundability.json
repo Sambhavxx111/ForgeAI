@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "capability": "Search and synthesize information across HR policy documents",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "reason": "The provided documents contain standard HR policy rules but do not mention or demonstrate system capabilities to search or synthesize information across documents.",
+      "recommendation": "Provide specifications or evidence demonstrating system capabilities for searching and synthesizing HR policy information."
+    },
+    {
+      "capability": "Provide accurate policy clarifications grounded strictly in provided documents",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "reason": "The documents do not contain any evidence or requirements regarding system functionality for generating grounded policy clarifications.",
+      "recommendation": "Add documentation detailing system mechanisms for generating accurate, document-grounded policy clarifications."
+    },
+    {
+      "capability": "Politely refuse queries involving confidential employee data",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [],
+      "reason": "The employee handbook establishes that confidential employee records are restricted to authorized HR staff, but it does not specify system behavioral requirements or refusal protocols for user queries.",
+      "recommendation": "Implement and document explicit response guidelines for politely refusing queries related to confidential employee records."
+    }
+  ],
+  "overall_notes": [
+    "GenAI mode: Ollama semantic groundability analysis executed; evidence filenames were validated."
+  ]
+}

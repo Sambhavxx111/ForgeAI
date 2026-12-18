@@ -10,8 +10,14 @@ from forgeai.runtime import AgentRunner
 from forgeai.judging import judge
 from forgeai.optimization import optimize
 from forgeai.reporting import write_json,report
+from forgeai.llm.provider import get_provider,LLMError,last_provider_error
+from forgeai.config import runtime_diagnostic
 def run_factory(brief:str,docs:str,output:str,interactive:bool=False):
     out=Path(output); out.mkdir(parents=True,exist_ok=True); (out/'input').mkdir(exist_ok=True); (out/'input'/'brief.txt').write_text(brief,encoding='utf-8')
+    status=runtime_diagnostic(); provider_error=None
+    if status["selected_provider"] not in {"fallback","deterministic"}:
+        try: get_provider()
+        except LLMError as exc: provider_error=str(exc)
     chunks,inventory=ingest(docs); requirements,questions=analyze_brief(brief,inventory,interactive); grounding=check_groundability(requirements,chunks,[]); agent=generate_agent(requirements,grounding); cases=generate_cases(chunks,requirements,agent)
     write_json(out/'requirements.json',requirements); write_json(out/'clarification_questions.json',questions); write_json(out/'document_inventory.json',[x.model_dump() for x in inventory]); write_json(out/'groundability.json',grounding); write_json(out/'agent_definition.json',agent); write_json(out/'evals.json',[x.model_dump() for x in cases])
     category_counts={category:sum(c.category==category for c in cases) for category in sorted({c.category for c in cases})}
@@ -46,8 +52,8 @@ def run_factory(brief:str,docs:str,output:str,interactive:bool=False):
     llm_judge_calls=sum(r.llm_judged for r in results)
     configured_provider=os.getenv("FORGEAI_LLM_PROVIDER","fallback").lower()
     active_provider=configured_provider if llm_calls or llm_judge_calls else "fallback"
-    generation_model=(os.getenv("FORGEAI_GEMINI_MODEL","gemini-2.5-flash") if active_provider=="gemini" else os.getenv("FORGEAI_MODEL","llama3.2:3b")) if llm_calls else "extractive deterministic fallback"
-    execution={"mode":"GENAI" if llm_calls or llm_judge_calls or retrieval_method!="local-tfidf" else "FALLBACK","provider":active_provider,"configured_provider":configured_provider,"fallback_reason":"No successful LLM call" if configured_provider not in {"fallback","deterministic"} and not (llm_calls or llm_judge_calls) else None,"retrieval_method":retrieval_method,"embedding_model":embedding_model,"generation_model":generation_model,"judge_method":f"hybrid deterministic + {active_provider} semantic judge" if llm_judge_calls else "deterministic evidence/fact/refusal/citation/tool checks","llm_as_judge":bool(llm_judge_calls),"llm_generation_calls":llm_calls,"llm_judge_calls":llm_judge_calls,"deterministic_checks":["grounding","expected fact coverage","refusal correctness","incorrect refusal","citation/source correctness","tool correctness"]}
+    generation_model=(os.getenv("FORGEAI_GEMINI_MODEL","gemini-3.5-flash") if active_provider=="gemini" else os.getenv("FORGEAI_MODEL","llama3.2:3b")) if llm_calls else "extractive deterministic fallback"
+    execution={"mode":"GENAI" if llm_calls or llm_judge_calls or retrieval_method!="local-tfidf" else "FALLBACK","provider":active_provider,"configured_provider":configured_provider,"fallback_reason":provider_error or last_provider_error() or ("No successful LLM call; see provider configuration/model access" if configured_provider not in {"fallback","deterministic"} and not (llm_calls or llm_judge_calls) else None),"retrieval_method":retrieval_method,"embedding_model":embedding_model,"generation_model":generation_model,"judge_method":f"hybrid deterministic + {active_provider} semantic judge" if llm_judge_calls else "deterministic evidence/fact/refusal/citation/tool checks","llm_as_judge":bool(llm_judge_calls),"llm_generation_calls":llm_calls,"llm_judge_calls":llm_judge_calls,"deterministic_checks":["grounding","expected fact coverage","refusal correctness","incorrect refusal","citation/source correctness","tool correctness"]}
     write_json(out/'execution.json',execution); write_json(out/'eval_summary.json',{"total":len(cases),"category_counts":category_counts})
     write_json(out/'final_scorecard.json',{"baseline_score":baseline_score,"score":prior,"optimization_iterations":len(iterations),"category_counts":category_counts,"results":[r.model_dump() for r in results]}); report(out/'quality_report.md',brief,requirements,inventory,grounding,agent,cases,iterations,results,baseline_score,execution,category_counts)
     return {"output":str(out),"baseline_score":baseline_score,"score":prior,"iterations":len(iterations),"cases":len(cases),"category_counts":category_counts,"questions":questions,"execution":execution}

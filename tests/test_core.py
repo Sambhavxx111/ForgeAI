@@ -14,6 +14,13 @@ from forgeai.factory import run_factory
 from forgeai.schemas import AgentResponse, EvaluationCase
 import pytest
 from forgeai.llm.provider import GeminiProvider,FallbackProvider,get_provider,LLMError
+from forgeai.config import ENV_FILE,runtime_diagnostic
+
+@pytest.fixture(autouse=True)
+def deterministic_test_mode(monkeypatch):
+    """Tests never spend a real user's Gemini quota from a local .env file."""
+    monkeypatch.setenv('FORGEAI_LLM_PROVIDER','fallback')
+    monkeypatch.delenv('FORGEAI_LLM_JUDGE',raising=False)
 def test_chunking(): assert len(chunk_text('a '*100,20,5)) > 1
 def test_ingestion(tmp_path):
     (tmp_path/'x.txt').write_text('Policy allows leave.')
@@ -83,6 +90,12 @@ def test_provider_selection_and_gemini_structured_validation(monkeypatch):
     assert provider.structured('test',SemanticJudgeAssessment).grounded
     provider.client.models.generate_content=lambda **kwargs:type('Response',(),{'text':'{}'})()
     with pytest.raises(LLMError): provider.structured('test',SemanticJudgeAssessment,retries=0)
+def test_safe_project_root_configuration(monkeypatch):
+    assert ENV_FILE.name=='.env'
+    monkeypatch.delenv('GEMINI_API_KEY',raising=False)
+    status=runtime_diagnostic()
+    assert {'env_found','gemini_key_loaded','selected_provider','gemini_model','google_genai_available','sentence_transformers_available','faiss_available'} <= status.keys()
+    assert 'GEMINI_API_KEY' not in str(status)
 def test_hallucination_optimizer_changes_fallback_runtime(tmp_path):
     (tmp_path/'policy.txt').write_text('Employees submit an expense number after approved travel.')
     chunks,inventory=ingest(tmp_path); req,_=analyze_brief('Answer travel policy questions.',inventory); agent=generate_agent(req,check_groundability(req,chunks,[]))
