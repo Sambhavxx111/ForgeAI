@@ -6,7 +6,16 @@ st.set_page_config(page_title='ForgeAI'); st.title('ForgeAI — The Agent That B
 if st.button('Build agent') and brief:
     with tempfile.TemporaryDirectory() as tmp:
         docs=Path(tmp)/'docs'; docs.mkdir()
-        for f in files or []: (docs/f.name).write_bytes(f.getvalue())
+        for f in files or []:
+            # Browser-provided names are untrusted; keep every upload contained
+            # in the request directory and avoid duplicate-name overwrites.
+            name=Path(f.name).name
+            if not name:
+                continue
+            target=docs/name
+            if target.exists():
+                target=docs/f"{target.stem}_{len(list(docs.iterdir()))}{target.suffix}"
+            target.write_bytes(f.getvalue())
         out=Path(tmp)/'run'; result=run_factory(brief,str(docs),str(out)); st.success(f"Built {result['cases']} evaluations; final deterministic score {result['score']:.0%}")
         for name in ['requirements.json','groundability.json','agent_definition.json','quality_report.md']:
             st.download_button(name,(out/name).read_bytes(),file_name=name)

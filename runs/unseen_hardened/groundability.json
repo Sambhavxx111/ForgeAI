@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "capability": "laboratory technicians sample storage and equipment calibration",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "calibration.md",
+        "storage.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    }
+  ],
+  "overall_notes": [
+    "Fallback mode: deterministic lexical groundability analysis."
+  ]
+}

@@ -31,6 +31,6 @@ class EvaluationCase(BaseModel):
 class AgentResponse(BaseModel):
     answer: str; sources: list[str] = Field(default_factory=list); tool_used: str | None = None; refused: bool = False
 class JudgeResult(BaseModel):
-    case_id: str; passed: bool; scores: dict[str, float]; failure_category: str | None = None; reason: str
+    case_id: str; passed: bool; scores: dict[str, float]; failure_category: str | None = None; reason: str; llm_judged: bool = False
 class IterationLog(BaseModel):
     iteration: int; previous_score: float; score: float; failures: dict[str, int]; changes: list[dict[str, Any]]; stop_reason: str | None = None

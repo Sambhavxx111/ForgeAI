@@ -1,11 +1,12 @@
 from __future__ import annotations
 from forgeai.schemas import AgentDefinition,AgentResponse,DocumentChunk
-from forgeai.retrieval import LocalRetriever
+from forgeai.retrieval import build_retriever
 from forgeai.tools import run_tool
-import re
+import os,re
 class AgentRunner:
     """Generic evidence-first runner. A configured LLM can replace extractive synthesis."""
-    def __init__(self, agent:AgentDefinition,chunks:list[DocumentChunk]): self.agent=agent; self.retriever=LocalRetriever(chunks)
+    def __init__(self, agent:AgentDefinition,chunks:list[DocumentChunk]):
+        self.agent=agent; self.retriever,self.retrieval_method,self.embedding_model=build_retriever(chunks); self.llm_calls=0
     def ask(self,question:str)->AgentResponse:
         lower=question.lower()
         if "my situation" in lower or "what policy applies" in lower:
@@ -26,6 +27,20 @@ class AgentRunner:
         hits=self.retriever.search(question,self.agent.retrieval.top_k,self.agent.retrieval.similarity_threshold)
         if not hits: return AgentResponse(answer="I can’t answer that from the supplied documents.",refused=True)
         evidence=" ".join(c.text for c in hits); sources=[f"{c.filename}:{c.chunk_id}" for c in hits]
+        if os.getenv("FORGEAI_LLM_PROVIDER", "deterministic").lower()=="ollama":
+            try:
+                from forgeai.llm.provider import OllamaProvider
+                prompt=("Answer only from the evidence below. Return a concise answer and the exact supplied source IDs. "
+                        "Set refused true if evidence is insufficient. Do not add facts.\n"
+                        f"Question: {question}\nEvidence:\n{evidence[:6000]}\nAllowed sources: {sources}")
+                generated=OllamaProvider().structured(prompt,AgentResponse)
+                if set(generated.sources).issubset(set(sources)) and generated.answer:
+                    self.llm_calls+=1
+                    return generated
+            except Exception:
+                # Preserve evidence-first availability when a configured local
+                # model is down or returns invalid structured output.
+                pass
         # Deterministic fallback intentionally quotes evidence rather than inventing an answer.
         answer=evidence[:1200]+" " + " ".join(f"[{s}]" for s in sources)
         return AgentResponse(answer=answer,sources=sources,refused=False)

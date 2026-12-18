@@ -29,7 +29,7 @@ pytest -q
 
 If Python is not on `PATH`, replace `python` with its absolute executable path. ForgeAI itself does not require a global install.
 
-The default provider is deterministic and needs no model/API key. It is deliberately extractive so it never invents a fluent answer. `.env.example` documents the Ollama configuration boundary; install Ollama, run `ollama pull llama3.2:3b`, set `FORGEAI_LLM_PROVIDER=ollama`, and set `FORGEAI_MODEL=llama3.2:3b` when enabling a fluent provider integration.
+The default provider is deterministic and needs no model/API key. It is deliberately extractive so it never invents a fluent answer. For GenAI mode, install Ollama, run `ollama pull llama3.2:3b`, set `FORGEAI_LLM_PROVIDER=ollama`, and set `FORGEAI_MODEL=llama3.2:3b`. Optional semantic retrieval uses `sentence-transformers` plus `faiss-cpu` when `FORGEAI_RETRIEVAL_MODE=semantic`; set `FORGEAI_LLM_JUDGE=1` to enable the structured Ollama semantic judge. Every report records whether those calls actually succeeded rather than treating configuration as usage.
 
 ## Run
 

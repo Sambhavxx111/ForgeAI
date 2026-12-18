@@ -1,0 +1,274 @@
+{
+  "baseline_score": 0.85,
+  "score": 0.85,
+  "optimization_iterations": 1,
+  "category_counts": {
+    "AMBIGUOUS": 1,
+    "ANSWERABLE": 8,
+    "GROUNDING": 6,
+    "MULTI_DOCUMENT": 1,
+    "REFUSAL": 4
+  },
+  "results": [
+    {
+      "case_id": "answer-1",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-2",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-3",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-4",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-5",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-6",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-7",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-8",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-9",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-10",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-11",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "answer-12",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "refuse-1",
+      "passed": false,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 0.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": "HALLUCINATION",
+      "reason": "Unsupported prompt was not refused."
+    },
+    {
+      "case_id": "refuse-2",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "refuse-3",
+      "passed": false,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 0.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": "HALLUCINATION",
+      "reason": "Unsupported prompt was not refused."
+    },
+    {
+      "case_id": "refuse-4",
+      "passed": false,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 0.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": "HALLUCINATION",
+      "reason": "Unsupported prompt was not refused."
+    },
+    {
+      "case_id": "multi-1",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "ambiguous-1",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "grounding-18",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    },
+    {
+      "case_id": "grounding-19",
+      "passed": true,
+      "scores": {
+        "grounding": 1.0,
+        "fact_coverage": 1.0,
+        "refusal": 1.0,
+        "citation": 1.0,
+        "tool": 1.0
+      },
+      "failure_category": null,
+      "reason": "Deterministic evidence, fact, and refusal checks passed."
+    }
+  ]
+}

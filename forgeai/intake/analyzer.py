@@ -7,7 +7,19 @@ def analyze_brief(brief:str, inventory:list[DocumentInventory], interactive:bool
     lower=brief.lower(); audience="general users"
     for role in ["employees","staff","customers","operations staff","managers","students"]:
         if role in lower: audience=role; break
-    topics=[x.strip() for x in re.split(r",| and ",obj) if len(x.strip())>3][:6] or ["questions covered by supplied documents"]
+    # Keep requirements as answerable concepts, not clauses copied from a brief.
+    # Document names supply useful generic hints when the brief is terse.
+    known=["leave policies","attendance policies","work-from-home policies","remote-work policies","procurement policies","supplier guidelines","parts catalog","cost estimation","pricing","inventory","compliance","deadlines"]
+    haystack=(brief+" "+" ".join(x.filename.replace("_"," ") for x in inventory)).lower().replace("-"," ")
+    topics=[]
+    for topic in known:
+        terms=[word for word in re.findall(r"[a-z]+",topic) if len(word)>3 and word not in {"policies","guidelines"}]
+        if terms and all(word in haystack for word in terms):
+            topics.append(topic)
+    if not topics:
+        cleaned=re.sub(r"\b(build|create|an?|assistant|for|that|answers?|questions?|about|using|our|documents?)\b", " ", obj.lower())
+        topics=[re.sub(r"\s+", " ", cleaned).strip(" ,.-")] if cleaned.strip(" ,.-") else ["document-grounded questions"]
+    topics=list(dict.fromkeys(topics))[:6]
     types=sorted({x.document_type for x in inventory})
     req=Requirements(agent_name=name,objective=obj,scope=topics,target_audience=audience,tone="clear, concise, and professional",must_answer_topics=topics,must_refuse_topics=["facts not supported by supplied documents","requests outside the stated scope"],expected_capabilities=topics,required_document_types=types,tool_requirements=[],constraints=["Cite supplied evidence","Do not invent facts"],assumptions=["Documents are the authoritative knowledge source","Unattended defaults were inferred from the brief"],groundability_notes=[f"{len(inventory)} document(s) inspected"])
     questions=[]

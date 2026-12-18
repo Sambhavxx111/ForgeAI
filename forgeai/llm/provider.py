@@ -4,8 +4,23 @@ import json, os
 from typing import TypeVar, Type
 import requests
 from pydantic import BaseModel
+from typing import Literal
 T=TypeVar('T',bound=BaseModel)
 class LLMError(RuntimeError): pass
+class SemanticGroundabilityItem(BaseModel):
+    capability: str
+    status: Literal['SUPPORTED','PARTIALLY_SUPPORTED','UNSUPPORTED']
+    evidence: list[str]
+    reason: str
+    recommendation: str
+class GroundabilityAssessment(BaseModel):
+    items: list[SemanticGroundabilityItem]
+class SemanticJudgeAssessment(BaseModel):
+    grounded: bool
+    fact_coverage: bool
+    refusal_correct: bool
+    hallucination_detected: bool
+    reason: str
 class OllamaProvider:
     def __init__(self,model:str|None=None,url:str|None=None): self.model=model or os.getenv('FORGEAI_MODEL','llama3.2:3b'); self.url=(url or os.getenv('FORGEAI_OLLAMA_URL','http://localhost:11434')).rstrip('/')
     def structured(self,prompt:str,schema:Type[T],retries:int=2)->T:

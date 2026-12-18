@@ -1,1 +1,1 @@
-from .index import LocalRetriever
+from .index import LocalRetriever,build_retriever

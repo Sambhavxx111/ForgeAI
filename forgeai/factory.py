@@ -13,9 +13,27 @@ def run_factory(brief:str,docs:str,output:str,interactive:bool=False):
     out=Path(output); out.mkdir(parents=True,exist_ok=True); (out/'input').mkdir(exist_ok=True); (out/'input'/'brief.txt').write_text(brief,encoding='utf-8')
     chunks,inventory=ingest(docs); requirements,questions=analyze_brief(brief,inventory,interactive); grounding=check_groundability(requirements,chunks,[]); agent=generate_agent(requirements,grounding); cases=generate_cases(chunks,requirements,agent)
     write_json(out/'requirements.json',requirements); write_json(out/'clarification_questions.json',questions); write_json(out/'document_inventory.json',[x.model_dump() for x in inventory]); write_json(out/'groundability.json',grounding); write_json(out/'agent_definition.json',agent); write_json(out/'evals.json',[x.model_dump() for x in cases])
-    iterations=[]; results=[]; prior=0.0
-    for i in range(4):
-        runner=AgentRunner(agent,chunks); results=[judge(c,runner.ask(c.question)) for c in cases]; log=optimize(agent,results,i,prior); iterations.append(log); write_json(out/'iterations'/f'iteration_{i}.json',{"log":log.model_dump(),"results":[r.model_dump() for r in results]}); prior=log.score
-        if log.stop_reason or i>=3: break
-    write_json(out/'final_scorecard.json',{"score":prior,"results":[r.model_dump() for r in results]}); report(out/'quality_report.md',brief,requirements,inventory,grounding,agent,cases,iterations,results)
-    return {"output":str(out),"score":prior,"cases":len(cases),"questions":questions}
+    category_counts={category:sum(c.category==category for c in cases) for category in sorted({c.category for c in cases})}
+    def evaluate():
+        runner=AgentRunner(agent,chunks)
+        return [judge(c,runner.ask(c.question)) for c in cases],runner.llm_calls,runner.retrieval_method,runner.embedding_model
+    baseline_results,llm_calls,retrieval_method,embedding_model=evaluate()
+    baseline_score=sum(r.passed for r in baseline_results)/max(1,len(baseline_results))
+    write_json(out/'baseline_scorecard.json',{"score":baseline_score,"results":[r.model_dump() for r in baseline_results]})
+    iterations=[]; results=baseline_results; prior=baseline_score
+    for i in range(1,4):
+        plan=optimize(agent,results,i,prior)
+        if not plan.changes:
+            break
+        results,iteration_llm_calls,retrieval_method,embedding_model=evaluate(); llm_calls+=iteration_llm_calls
+        plan.score=sum(r.passed for r in results)/max(1,len(results))
+        iterations.append(plan)
+        write_json(out/'iterations'/f'iteration_{i}.json',{"log":plan.model_dump(),"results":[r.model_dump() for r in results]})
+        prior=plan.score
+        if plan.stop_reason:
+            break
+    llm_judge_calls=sum(r.llm_judged for r in results)
+    execution={"mode":"GENAI" if llm_calls or llm_judge_calls or retrieval_method!="local-tfidf" else "FALLBACK","retrieval_method":retrieval_method,"embedding_model":embedding_model,"generation_model":__import__('os').getenv('FORGEAI_MODEL') if llm_calls else "extractive deterministic fallback","judge_method":"hybrid deterministic + Ollama semantic judge" if llm_judge_calls else "deterministic evidence/fact/refusal/citation/tool checks","llm_as_judge":bool(llm_judge_calls),"llm_generation_calls":llm_calls,"llm_judge_calls":llm_judge_calls,"deterministic_checks":["grounding","expected fact coverage","refusal correctness","incorrect refusal","citation/source correctness","tool correctness"]}
+    write_json(out/'execution.json',execution); write_json(out/'eval_summary.json',{"total":len(cases),"category_counts":category_counts})
+    write_json(out/'final_scorecard.json',{"baseline_score":baseline_score,"score":prior,"optimization_iterations":len(iterations),"category_counts":category_counts,"results":[r.model_dump() for r in results]}); report(out/'quality_report.md',brief,requirements,inventory,grounding,agent,cases,iterations,results,baseline_score,execution,category_counts)
+    return {"output":str(out),"baseline_score":baseline_score,"score":prior,"iterations":len(iterations),"cases":len(cases),"category_counts":category_counts,"questions":questions,"execution":execution}
