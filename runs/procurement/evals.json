@@ -1,0 +1,262 @@
+[
+  {
+    "id": "answer-1",
+    "category": "GROUNDING",
+    "question": "According to parts_catalog.csv, what does it say about: part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "parts_catalog.csv"
+    ],
+    "expected_key_facts": [
+      "part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | 6 FLT-100 | Fuel filter | 35.50 | 42 GSK-050 | Gasket kit | 78.25 | 14"
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-2",
+    "category": "ANSWERABLE",
+    "question": "According to procurement_policy.md, what does it say about: # Procurement Policy Orders below USD 500 may be approved by the vessel superintendent.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-3",
+    "category": "ANSWERABLE",
+    "question": "According to supplier_guidelines.md, what does it say about: # Supplier Guidelines Suppliers must confirm stock availability before accepting a purchas?",
+    "should_refuse": false,
+    "expected_sources": [
+      "supplier_guidelines.md"
+    ],
+    "expected_key_facts": [
+      "# Supplier Guidelines Suppliers must confirm stock availability before accepting a purchase order."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-4",
+    "category": "GROUNDING",
+    "question": "According to parts_catalog.csv, what does it say about: part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "parts_catalog.csv"
+    ],
+    "expected_key_facts": [
+      "part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | 6 FLT-100 | Fuel filter | 35.50 | 42 GSK-050 | Gasket kit | 78.25 | 14"
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-5",
+    "category": "ANSWERABLE",
+    "question": "According to procurement_policy.md, what does it say about: # Procurement Policy Orders below USD 500 may be approved by the vessel superintendent.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-6",
+    "category": "ANSWERABLE",
+    "question": "According to supplier_guidelines.md, what does it say about: # Supplier Guidelines Suppliers must confirm stock availability before accepting a purchas?",
+    "should_refuse": false,
+    "expected_sources": [
+      "supplier_guidelines.md"
+    ],
+    "expected_key_facts": [
+      "# Supplier Guidelines Suppliers must confirm stock availability before accepting a purchase order."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-7",
+    "category": "GROUNDING",
+    "question": "According to parts_catalog.csv, what does it say about: part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "parts_catalog.csv"
+    ],
+    "expected_key_facts": [
+      "part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | 6 FLT-100 | Fuel filter | 35.50 | 42 GSK-050 | Gasket kit | 78.25 | 14"
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-8",
+    "category": "ANSWERABLE",
+    "question": "According to procurement_policy.md, what does it say about: # Procurement Policy Orders below USD 500 may be approved by the vessel superintendent.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-9",
+    "category": "ANSWERABLE",
+    "question": "According to supplier_guidelines.md, what does it say about: # Supplier Guidelines Suppliers must confirm stock availability before accepting a purchas?",
+    "should_refuse": false,
+    "expected_sources": [
+      "supplier_guidelines.md"
+    ],
+    "expected_key_facts": [
+      "# Supplier Guidelines Suppliers must confirm stock availability before accepting a purchase order."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-10",
+    "category": "GROUNDING",
+    "question": "According to parts_catalog.csv, what does it say about: part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "parts_catalog.csv"
+    ],
+    "expected_key_facts": [
+      "part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | 6 FLT-100 | Fuel filter | 35.50 | 42 GSK-050 | Gasket kit | 78.25 | 14"
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-11",
+    "category": "ANSWERABLE",
+    "question": "According to procurement_policy.md, what does it say about: # Procurement Policy Orders below USD 500 may be approved by the vessel superintendent.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-12",
+    "category": "ANSWERABLE",
+    "question": "According to supplier_guidelines.md, what does it say about: # Supplier Guidelines Suppliers must confirm stock availability before accepting a purchas?",
+    "should_refuse": false,
+    "expected_sources": [
+      "supplier_guidelines.md"
+    ],
+    "expected_key_facts": [
+      "# Supplier Guidelines Suppliers must confirm stock availability before accepting a purchase order."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "refuse-1",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 1.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-2",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 2.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-3",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 3.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-4",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 4.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "multi-1",
+    "category": "MULTI_DOCUMENT",
+    "question": "Compare relevant information in parts_catalog.csv and procurement_policy.md.",
+    "should_refuse": false,
+    "expected_sources": [
+      "parts_catalog.csv",
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "part_number | description | unit_price_usd | stock IMP-200 | Impeller assembly | 420.00 | 6 FLT-100 | Fuel filter | 35.50 | 42 GSK-050 | Gasket kit | 78.25 | 14",
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "tool-calculator-1",
+    "category": "TOOL",
+    "question": "Calculate 12 * 8.",
+    "should_refuse": false,
+    "expected_sources": [],
+    "expected_key_facts": [
+      "96"
+    ],
+    "required_tool": "calculator",
+    "difficulty": "easy"
+  },
+  {
+    "id": "ambiguous-1",
+    "category": "AMBIGUOUS",
+    "question": "What policy applies to my situation?",
+    "should_refuse": false,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "grounding-19",
+    "category": "GROUNDING",
+    "question": "Quote the documented rule in procurement_policy.md about # Procurement Policy Orders below USD 500 may be approved by the vesse.",
+    "should_refuse": false,
+    "expected_sources": [
+      "procurement_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Procurement Policy Orders below USD 500 may be approved by the vessel superintendent."
+    ],
+    "required_tool": null,
+    "difficulty": "hard"
+  }
+]

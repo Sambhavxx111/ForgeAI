@@ -1,0 +1,23 @@
+[
+  {
+    "filename": "parts_catalog.csv",
+    "document_type": "csv",
+    "chunks": 1,
+    "summary": "part_number | description | unit_price_usd | stock\nIMP-200 | Impeller assembly | 420.00 | 6\nFLT-100 | Fuel filter | 35.50 | 42\nGSK-050 | Gasket kit | 78.25 | 14",
+    "warnings": []
+  },
+  {
+    "filename": "procurement_policy.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "# Procurement Policy\nOrders below USD 500 may be approved by the vessel superintendent. Orders of USD 500 or more require two supplier quotations. Purchase orders must include the part number, quantity, vessel name, and delivery port.\n",
+    "warnings": []
+  },
+  {
+    "filename": "supplier_guidelines.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "# Supplier Guidelines\nSuppliers must confirm stock availability before accepting a purchase order. Urgent orders require a written operational justification. Preferred suppliers must provide an estimated delivery date.\n",
+    "warnings": []
+  }
+]

@@ -1,0 +1,17 @@
+from __future__ import annotations
+import re
+from forgeai.schemas import Requirements, DocumentInventory
+def analyze_brief(brief:str, inventory:list[DocumentInventory], interactive:bool=False)->tuple[Requirements,list[str]]:
+    sentences=[s.strip() for s in re.split(r"[.!?]+",brief) if s.strip()]; obj=sentences[0] if sentences else brief
+    name=" ".join(re.findall(r"[A-Za-z]+",brief)[:5]).title()+" Agent"
+    lower=brief.lower(); audience="general users"
+    for role in ["employees","staff","customers","operations staff","managers","students"]:
+        if role in lower: audience=role; break
+    topics=[x.strip() for x in re.split(r",| and ",obj) if len(x.strip())>3][:6] or ["questions covered by supplied documents"]
+    types=sorted({x.document_type for x in inventory})
+    req=Requirements(agent_name=name,objective=obj,scope=topics,target_audience=audience,tone="clear, concise, and professional",must_answer_topics=topics,must_refuse_topics=["facts not supported by supplied documents","requests outside the stated scope"],expected_capabilities=topics,required_document_types=types,tool_requirements=[],constraints=["Cite supplied evidence","Do not invent facts"],assumptions=["Documents are the authoritative knowledge source","Unattended defaults were inferred from the brief"],groundability_notes=[f"{len(inventory)} document(s) inspected"])
+    questions=[]
+    if not inventory: questions.append("No documents were supplied. What authoritative sources should the agent use?")
+    if len(brief.split())<8: questions.append("Who is the intended audience and what decisions may the assistant make?")
+    if "date" in lower or "today" in lower: questions.append("Should answers use a live current-date tool or only document dates?")
+    return req,questions[:5]

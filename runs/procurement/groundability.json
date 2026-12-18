@@ -1,0 +1,33 @@
+{
+  "items": [
+    {
+      "capability": "Build an assistant that helps ship operations staff find spare parts",
+      "status": "UNSUPPORTED",
+      "evidence": [],
+      "reason": "No relevant document evidence found.",
+      "recommendation": "Refuse factual claims or add an authoritative source."
+    },
+    {
+      "capability": "understand procurement rules",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "procurement_policy.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    },
+    {
+      "capability": "estimate order costs",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "procurement_policy.md",
+        "supplier_guidelines.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    }
+  ],
+  "overall_notes": [
+    "Groundability is lexical and conservative; semantic review is recommended for ambiguous concepts."
+  ]
+}

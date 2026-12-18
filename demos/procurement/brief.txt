@@ -1,0 +1,1 @@
+Build an assistant that helps ship operations staff find spare parts, understand procurement rules and estimate order costs.

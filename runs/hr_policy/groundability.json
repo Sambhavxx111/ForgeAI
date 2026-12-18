@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "capability": "Build an assistant for employees that answers questions about leave",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "employee_handbook.md",
+        "leave_policy.md",
+        "work_from_home.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    },
+    {
+      "capability": "attendance",
+      "status": "SUPPORTED",
+      "evidence": [
+        "employee_handbook.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    },
+    {
+      "capability": "work-from-home policies using our HR documents",
+      "status": "PARTIALLY_SUPPORTED",
+      "evidence": [
+        "employee_handbook.md",
+        "work_from_home.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Qualify answer and request more evidence."
+    }
+  ],
+  "overall_notes": [
+    "Groundability is lexical and conservative; semantic review is recommended for ambiguous concepts."
+  ]
+}

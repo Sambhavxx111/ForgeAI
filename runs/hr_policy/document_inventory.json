@@ -1,0 +1,23 @@
+[
+  {
+    "filename": "employee_handbook.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "# Employee Handbook\nEmployees must record attendance before 10:15 AM on scheduled workdays. Managers review attendance exceptions weekly. Confidential employee records are only available to authorized HR staff.\n",
+    "warnings": []
+  },
+  {
+    "filename": "leave_policy.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "# Leave Policy\nFull-time employees receive 18 paid annual leave days each calendar year. Submit planned leave requests at least five business days in advance. Medical leave may require supporting documentation after three consecutive days.\n",
+    "warnings": []
+  },
+  {
+    "filename": "work_from_home.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "# Work From Home Policy\nEligible employees may work remotely up to two days per week with manager approval. Remote staff must remain reachable during their agreed working hours and use company-approved devices.\n",
+    "warnings": []
+  }
+]

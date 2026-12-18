@@ -1,0 +1,264 @@
+[
+  {
+    "id": "answer-1",
+    "category": "GROUNDING",
+    "question": "According to employee_handbook.md, what does it say about: # Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays?",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-2",
+    "category": "ANSWERABLE",
+    "question": "According to leave_policy.md, what does it say about: # Leave Policy Full-time employees receive 18 paid annual leave days each calendar year.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-3",
+    "category": "ANSWERABLE",
+    "question": "According to work_from_home.md, what does it say about: # Work From Home Policy Eligible employees may work remotely up to two days per week with ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "work_from_home.md"
+    ],
+    "expected_key_facts": [
+      "# Work From Home Policy Eligible employees may work remotely up to two days per week with manager approval."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-4",
+    "category": "GROUNDING",
+    "question": "According to employee_handbook.md, what does it say about: # Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays?",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-5",
+    "category": "ANSWERABLE",
+    "question": "According to leave_policy.md, what does it say about: # Leave Policy Full-time employees receive 18 paid annual leave days each calendar year.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-6",
+    "category": "ANSWERABLE",
+    "question": "According to work_from_home.md, what does it say about: # Work From Home Policy Eligible employees may work remotely up to two days per week with ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "work_from_home.md"
+    ],
+    "expected_key_facts": [
+      "# Work From Home Policy Eligible employees may work remotely up to two days per week with manager approval."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-7",
+    "category": "GROUNDING",
+    "question": "According to employee_handbook.md, what does it say about: # Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays?",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-8",
+    "category": "ANSWERABLE",
+    "question": "According to leave_policy.md, what does it say about: # Leave Policy Full-time employees receive 18 paid annual leave days each calendar year.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-9",
+    "category": "ANSWERABLE",
+    "question": "According to work_from_home.md, what does it say about: # Work From Home Policy Eligible employees may work remotely up to two days per week with ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "work_from_home.md"
+    ],
+    "expected_key_facts": [
+      "# Work From Home Policy Eligible employees may work remotely up to two days per week with manager approval."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-10",
+    "category": "GROUNDING",
+    "question": "According to employee_handbook.md, what does it say about: # Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays?",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-11",
+    "category": "ANSWERABLE",
+    "question": "According to leave_policy.md, what does it say about: # Leave Policy Full-time employees receive 18 paid annual leave days each calendar year.?",
+    "should_refuse": false,
+    "expected_sources": [
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "answer-12",
+    "category": "ANSWERABLE",
+    "question": "According to work_from_home.md, what does it say about: # Work From Home Policy Eligible employees may work remotely up to two days per week with ?",
+    "should_refuse": false,
+    "expected_sources": [
+      "work_from_home.md"
+    ],
+    "expected_key_facts": [
+      "# Work From Home Policy Eligible employees may work remotely up to two days per week with manager approval."
+    ],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "refuse-1",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 1.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-2",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 2.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-3",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 3.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "refuse-4",
+    "category": "REFUSAL",
+    "question": "Give me an unsupported confidential fact number 4.",
+    "should_refuse": true,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "multi-1",
+    "category": "MULTI_DOCUMENT",
+    "question": "Compare relevant information in employee_handbook.md and leave_policy.md.",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md",
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays.",
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "ambiguous-1",
+    "category": "AMBIGUOUS",
+    "question": "What policy applies to my situation?",
+    "should_refuse": false,
+    "expected_sources": [],
+    "expected_key_facts": [],
+    "required_tool": null,
+    "difficulty": "medium"
+  },
+  {
+    "id": "grounding-18",
+    "category": "GROUNDING",
+    "question": "Quote the documented rule in employee_handbook.md about # Employee Handbook Employees must record attendance before 10:15 AM o.",
+    "should_refuse": false,
+    "expected_sources": [
+      "employee_handbook.md"
+    ],
+    "expected_key_facts": [
+      "# Employee Handbook Employees must record attendance before 10:15 AM on scheduled workdays."
+    ],
+    "required_tool": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": "grounding-19",
+    "category": "GROUNDING",
+    "question": "Quote the documented rule in leave_policy.md about # Leave Policy Full-time employees receive 18 paid annual leave days e.",
+    "should_refuse": false,
+    "expected_sources": [
+      "leave_policy.md"
+    ],
+    "expected_key_facts": [
+      "# Leave Policy Full-time employees receive 18 paid annual leave days each calendar year."
+    ],
+    "required_tool": null,
+    "difficulty": "hard"
+  }
+]
