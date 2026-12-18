@@ -1,5 +1,6 @@
 from __future__ import annotations
 import re
+from forgeai.llm.provider import get_provider,LLMError
 from forgeai.schemas import Requirements, DocumentInventory
 def analyze_brief(brief:str, inventory:list[DocumentInventory], interactive:bool=False)->tuple[Requirements,list[str]]:
     sentences=[s.strip() for s in re.split(r"[.!?]+",brief) if s.strip()]; obj=sentences[0] if sentences else brief
@@ -26,4 +27,14 @@ def analyze_brief(brief:str, inventory:list[DocumentInventory], interactive:bool
     if not inventory: questions.append("No documents were supplied. What authoritative sources should the agent use?")
     if len(brief.split())<8: questions.append("Who is the intended audience and what decisions may the assistant make?")
     if "date" in lower or "today" in lower: questions.append("Should answers use a live current-date tool or only document dates?")
+    try:
+        provider=get_provider()
+        if provider.name != "fallback":
+            prompt=f"Extract concise structured requirements for a document-grounded assistant. Normalize scope into semantic concepts, not copied clauses. Brief: {brief}\nDocument inventory: {[x.model_dump() for x in inventory]}"
+            semantic=provider.structured(prompt,Requirements)
+            semantic.required_document_types=types
+            semantic.constraints=list(dict.fromkeys(semantic.constraints+["Cite supplied evidence","Do not invent facts"]))
+            return semantic,questions[:5]
+    except LLMError:
+        pass
     return req,questions[:5]

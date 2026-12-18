@@ -1,0 +1,1 @@
+Build an assistant for employees that answers questions about leave, attendance and work-from-home policies using our HR documents.

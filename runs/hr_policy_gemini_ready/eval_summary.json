@@ -1,0 +1,10 @@
+{
+  "total": 20,
+  "category_counts": {
+    "AMBIGUOUS": 1,
+    "ANSWERABLE": 8,
+    "GROUNDING": 6,
+    "MULTI_DOCUMENT": 1,
+    "REFUSAL": 4
+  }
+}

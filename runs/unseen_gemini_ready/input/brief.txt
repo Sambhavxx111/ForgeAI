@@ -1,0 +1,1 @@
+Build an assistant for laboratory technicians that answers questions about sample storage and equipment calibration.

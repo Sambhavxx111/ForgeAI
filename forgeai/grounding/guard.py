@@ -11,18 +11,18 @@ def check_groundability(req:Requirements,chunks:list[DocumentChunk], available_t
         tool_match=any(t in " ".join(available_tools) for t in terms)
         status="SUPPORTED" if len(set(matches))>=1 and len(terms)<=2 else "PARTIALLY_SUPPORTED" if matches or tool_match else "UNSUPPORTED"
         out.append(GroundabilityItem(capability=cap,status=status,evidence=sorted(set(matches))[:4],reason="Relevant terms found in supplied sources." if matches else "No relevant document evidence found.",recommendation="Answer only with citations." if status=="SUPPORTED" else "Qualify answer and request more evidence." if status=="PARTIALLY_SUPPORTED" else "Refuse factual claims or add an authoritative source."))
-    mode=os.getenv("FORGEAI_LLM_PROVIDER", "deterministic").lower()
+    mode=os.getenv("FORGEAI_LLM_PROVIDER", "fallback").lower()
     # The deterministic analysis is intentionally retained as a reliable
     # fallback. An LLM is only described as used after a successful call.
-    if mode != "ollama":
+    if mode in {"fallback", "deterministic"}:
         return GroundabilityReport(items=out,overall_notes=["Fallback mode: deterministic lexical groundability analysis."])
     try:
-        from forgeai.llm.provider import OllamaProvider, GroundabilityAssessment
+        from forgeai.llm.provider import get_provider, GroundabilityAssessment
         prompt="""Assess whether each capability is supported by the supplied document excerpts.
 Return only the requested JSON. A capability is SUPPORTED only when direct evidence exists;
 PARTIALLY_SUPPORTED when evidence is incomplete; otherwise UNSUPPORTED.
 Capabilities: {caps}\nDocuments:\n{docs}""".format(caps=req.expected_capabilities,docs="\n".join(f"{c.filename}: {c.text[:900]}" for c in chunks[:20]))
-        assessment=OllamaProvider().structured(prompt, GroundabilityAssessment)
+        assessment=get_provider().structured(prompt, GroundabilityAssessment)
         validated=[]
         filenames={c.filename for c in chunks}
         for item in assessment.items:

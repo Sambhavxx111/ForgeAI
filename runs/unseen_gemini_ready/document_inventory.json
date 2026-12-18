@@ -1,0 +1,16 @@
+[
+  {
+    "filename": "calibration.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "Technicians must calibrate the balance before the first measurement of each shift.\n",
+    "warnings": []
+  },
+  {
+    "filename": "storage.md",
+    "document_type": "md",
+    "chunks": 1,
+    "summary": "Frozen samples must be stored at minus 20 degrees Celsius and labeled with a collection date.\n",
+    "warnings": []
+  }
+]

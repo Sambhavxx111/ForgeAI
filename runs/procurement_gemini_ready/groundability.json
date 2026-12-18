@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "capability": "procurement policies",
+      "status": "SUPPORTED",
+      "evidence": [
+        "procurement_policy.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    },
+    {
+      "capability": "supplier guidelines",
+      "status": "SUPPORTED",
+      "evidence": [
+        "procurement_policy.md",
+        "supplier_guidelines.md"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    },
+    {
+      "capability": "parts catalog",
+      "status": "SUPPORTED",
+      "evidence": [
+        "parts_catalog.csv"
+      ],
+      "reason": "Relevant terms found in supplied sources.",
+      "recommendation": "Answer only with citations."
+    }
+  ],
+  "overall_notes": [
+    "Fallback mode: deterministic lexical groundability analysis."
+  ]
+}

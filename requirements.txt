@@ -5,4 +5,5 @@ pypdf>=4.0
 python-docx>=1.1
 streamlit>=1.32
 pytest>=8.0
+google-genai>=1.0
 # Optional semantic retrieval: sentence-transformers>=2.5

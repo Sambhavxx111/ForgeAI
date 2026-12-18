@@ -1,8 +1,10 @@
 from __future__ import annotations
 from forgeai.schemas import AgentDefinition,AgentResponse,DocumentChunk
 from forgeai.retrieval import build_retriever
+from forgeai.retrieval.index import tokens
 from forgeai.tools import run_tool
-import os,re
+import re
+from forgeai.llm.provider import get_provider,LLMError
 class AgentRunner:
     """Generic evidence-first runner. A configured LLM can replace extractive synthesis."""
     def __init__(self, agent:AgentDefinition,chunks:list[DocumentChunk]):
@@ -27,13 +29,21 @@ class AgentRunner:
         hits=self.retriever.search(question,self.agent.retrieval.top_k,self.agent.retrieval.similarity_threshold)
         if not hits: return AgentResponse(answer="I can’t answer that from the supplied documents.",refused=True)
         evidence=" ".join(c.text for c in hits); sources=[f"{c.filename}:{c.chunk_id}" for c in hits]
-        if os.getenv("FORGEAI_LLM_PROVIDER", "deterministic").lower()=="ollama":
+        if "directly supports every factual claim" in self.agent.hallucination_handling:
+            meaningful={token for token in tokens(question) if len(token)>3}
+            evidence_terms=set(tokens(evidence))
+            if len(meaningful & evidence_terms)<2:
+                return AgentResponse(answer="I can’t answer that from the supplied documents.",refused=True)
+        try:
+            provider=get_provider()
+        except LLMError:
+            provider=None
+        if provider and provider.name != "fallback":
             try:
-                from forgeai.llm.provider import OllamaProvider
                 prompt=("Answer only from the evidence below. Return a concise answer and the exact supplied source IDs. "
                         "Set refused true if evidence is insufficient. Do not add facts.\n"
                         f"Question: {question}\nEvidence:\n{evidence[:6000]}\nAllowed sources: {sources}")
-                generated=OllamaProvider().structured(prompt,AgentResponse)
+                generated=provider.structured(prompt,AgentResponse)
                 if set(generated.sources).issubset(set(sources)) and generated.answer:
                     self.llm_calls+=1
                     return generated

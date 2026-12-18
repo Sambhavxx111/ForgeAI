@@ -18,10 +18,10 @@ def judge(case:EvaluationCase,response:AgentResponse)->JudgeResult:
     llm_judged=False
     if os.getenv("FORGEAI_LLM_JUDGE", "0") == "1":
         try:
-            from forgeai.llm.provider import OllamaProvider,SemanticJudgeAssessment
+            from forgeai.llm.provider import get_provider,SemanticJudgeAssessment
             prompt=f"""Evaluate this document-grounded agent response. Do not reward length.
 Question: {case.question}\nExpected facts: {case.expected_key_facts}\nExpected sources: {case.expected_sources}\nShould refuse: {case.should_refuse}\nResponse: {response.model_dump()}"""
-            semantic=OllamaProvider().structured(prompt,SemanticJudgeAssessment)
+            semantic=get_provider().structured(prompt,SemanticJudgeAssessment)
             llm_judged=True
             semantic_pass=semantic.grounded and semantic.fact_coverage and semantic.refusal_correct and not semantic.hallucination_detected
             if not semantic_pass:

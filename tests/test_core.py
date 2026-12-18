@@ -13,6 +13,7 @@ from forgeai.tools import run_tool
 from forgeai.factory import run_factory
 from forgeai.schemas import AgentResponse, EvaluationCase
 import pytest
+from forgeai.llm.provider import GeminiProvider,FallbackProvider,get_provider,LLMError
 def test_chunking(): assert len(chunk_text('a '*100,20,5)) > 1
 def test_ingestion(tmp_path):
     (tmp_path/'x.txt').write_text('Policy allows leave.')
@@ -70,3 +71,24 @@ def test_judge_rejects_bad_citation_and_optimizer_reacts_to_real_failure(tmp_pat
     failure=JudgeResult(case_id='x',passed=False,scores={},failure_category='RETRIEVAL_MISS',reason='controlled failure')
     log=optimize(agent,[failure],1,0.0)
     assert log.changes and agent.retrieval.top_k==6
+def test_provider_selection_and_gemini_structured_validation(monkeypatch):
+    monkeypatch.setenv('FORGEAI_LLM_PROVIDER','fallback'); assert isinstance(get_provider(),FallbackProvider)
+    monkeypatch.setenv('FORGEAI_LLM_PROVIDER','gemini'); monkeypatch.delenv('GEMINI_API_KEY',raising=False)
+    with pytest.raises(LLMError): get_provider()
+    class Response: text='{"grounded": true, "fact_coverage": true, "refusal_correct": true, "hallucination_detected": false, "reason": "ok"}'
+    class Models:
+        def generate_content(self,**kwargs): return Response()
+    provider=GeminiProvider.__new__(GeminiProvider); provider.model='test-model'; provider.client=type('Client',(),{'models':Models()})(); provider.types=type('Types',(),{'GenerateContentConfig':lambda **kwargs: kwargs})
+    from forgeai.llm.provider import SemanticJudgeAssessment
+    assert provider.structured('test',SemanticJudgeAssessment).grounded
+    provider.client.models.generate_content=lambda **kwargs:type('Response',(),{'text':'{}'})()
+    with pytest.raises(LLMError): provider.structured('test',SemanticJudgeAssessment,retries=0)
+def test_hallucination_optimizer_changes_fallback_runtime(tmp_path):
+    (tmp_path/'policy.txt').write_text('Employees submit an expense number after approved travel.')
+    chunks,inventory=ingest(tmp_path); req,_=analyze_brief('Answer travel policy questions.',inventory); agent=generate_agent(req,check_groundability(req,chunks,[]))
+    from forgeai.runtime import AgentRunner
+    question='Give the number.'
+    before=AgentRunner(agent,chunks).ask(question)
+    log=optimize(agent,[JudgeResult(case_id='controlled',passed=False,scores={},failure_category='HALLUCINATION',reason='controlled')],1,0)
+    after=AgentRunner(agent,chunks).ask(question)
+    assert log.changes and not before.refused and after.refused
